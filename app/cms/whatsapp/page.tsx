@@ -5,22 +5,71 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PriceProvider, usePrices } from "../../context/PriceContext";
 
-const defaultTemplate = `Harga Emas Hari Ini
-Toko Emas Intan Krueng Geukueh
+const defaultTemplate = `MINGGU
+16.SYAWAL.1447
+05.APRIL.2026
 
-Update: {tanggal}
+● Harga Beli Emas Murni AA Rp. 7.450.000  Per Mayam
 
-24K : Rp {harga24k}
-23K : Rp {harga23k}
-22K : Rp {harga22k}
+● Harga Jual Emas Murni AA Rp.7.300.000 Per Mayam
 
-Buyback : Rp {hargabuyback}
+● Harga Beli Emas London A Rp.7.150.000 Per Mayam
 
-Alamat:
-Jl. Ramai - Krueng Geukueh
+● Harga Jual Emas London A Rp.7.000.000 Per Mayam
 
-Hubungi:
-0823-7121-4400`;
+Instagram
+https://www.instagram.com/toko.emas.intan_kr.geuukueh?igsh=MXJzczdsMmNvdXVwcQ==
+
+TIK TOK
+https://www.tiktok.com/@tokoemasintan_kr.geukueh?_t=ZS-8vPImHxhKpc&_r=1
+
+YOUTUBE
+https://youtube.com/@tokoemasintankruenggeukueh2121?si=8sqGtjUN6WsVt1us
+
+WHATSApp
+Kirim pesan ke TOKO EMAS INTAN KRUENG GEUKUEH di WhatsApp.
+https://wa.me/6282371214400
+
+NOMOR REKENING INI SEMUA ATAS NAMA ZAMAKH SYARI
+
+BANK ACEH  03502432121212
+
+BSI    6321212121
+
+BCA   7780135861
+
+MANDIRI  1050020307751
+
+BRI     557901008995508
+
+BCA SYARIAH 8881113065
+
+SEABANK  901993153486
+
+⛔HATI² PENIPUAN⛔
+
+MENG ATAS NAMA KAN TOKO EMAS INTAN KRUENG GEUKUEH●
+
+💡INGAT !!!
+RAKENING BANK TOKO EMAS INTAN KRUENG GEUKUEH HANYA ATAS NAMA : ZAMAKH SYARI
+
+📳 Nomor Hp & WhatsApp Yang Resmi Toko Emas Intan 📞 082371214400
+Selain Nomor ini Di Luar Tanggung Jawab Kami 🙏
+
+📍TOKO EMAS INTAN
+KRUENG GEUKUEH●
+Jalan Ramai Keude Krueng Geukueh
+➡️https://maps.app.goo.gl/Bjcsu9TPNcBbQY9c8
+
+▶️Note : Harga ini khusus untuk toko kami.
+Jangan sampai terjadi kesalapahaman.
+Bisa Jadi Beda toko Beda Harga.
+Di kerenakan Ongkos Untuk Tukang Buat Emas Nya Beda².
+Sekian Dan Terimbursilah 🫰
+
+JAM OPERASIONAL TOKO EMAS INTAN KRUENG GEUKUEH.
+BUKA SETIAP HARI,
+●● BUKA 09.00 WIB  ●●TUTUP 17.30 WIB`;
 
 const variables = [
   { key: "{tanggal}", label: "Tanggal Update" },
@@ -28,9 +77,12 @@ const variables = [
   { key: "{harga23k}", label: "Harga 23K" },
   { key: "{harga22k}", label: "Harga 22K" },
   { key: "{hargabuyback}", label: "Harga Buyback" },
+  { key: "{hargabeli}", label: "Harga Beli" },
+  { key: "{hargajual}", label: "Harga Jual" },
   { key: "{namatoko}", label: "Nama Toko" },
   { key: "{alamat}", label: "Alamat" },
   { key: "{phone}", label: "Nomor WA" },
+  { key: "{maplink}", label: "Link Maps" },
 ];
 
 function CmsWhatsAppContent() {
@@ -81,9 +133,12 @@ function CmsWhatsAppContent() {
       .replace(/{harga23k}/g, formatPrice(prices.gold23k))
       .replace(/{harga22k}/g, formatPrice(prices.gold22k))
       .replace(/{hargabuyback}/g, formatPrice(prices.buyback))
+      .replace(/{hargabeli}/g, formatPrice(prices.gold24k))
+      .replace(/{hargajual}/g, formatPrice(prices.buyback))
       .replace(/{namatoko}/g, "Toko Emas Intan Krueng Geukueh")
       .replace(/{alamat}/g, "Jl. Ramai - Krueng Geukueh")
-      .replace(/{phone}/g, "0823-7121-4400");
+      .replace(/{phone}/g, "0823-7121-4400")
+      .replace(/{maplink}/g, "https://maps.app.goo.gl/Bjcsu9TPNcBbQY9c8");
   };
 
   const message = generateMessage(template);
